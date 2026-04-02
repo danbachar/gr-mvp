@@ -1,15 +1,39 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { Button, StyleSheet } from 'react-native';
 
-import { Collapsible } from '@/components/ui/collapsible';
-import { ExternalLink } from '@/components/external-link';
 import ParallaxScrollView from '@/components/parallax-scroll-view';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { IconSymbol } from '@/components/ui/icon-symbol';
 import { Fonts } from '@/constants/theme';
+import React, { useState } from 'react';
+import { BleError, BleManager, Device } from 'react-native-ble-plx';
 
 export default function TabTwoScreen() {
+  const [devices, setDevices] = useState<Device[]>([]);
+  const manager = new BleManager();
+
+  const scanDevices = () => {
+    setDevices([]);
+    manager.startDeviceScan(null, null, (error: BleError | null, device: Device | null) => {
+      if (error) {
+        console.error(error);
+        return;
+      }
+      if (device) {
+        setDevices(prev => {
+          if (!prev.find(d => d.id === device.id)) {
+            return [...prev, device];
+          }
+          return prev;
+        });
+      }
+    });
+    // Stop scanning after 10 seconds
+    setTimeout(() => {
+      manager.stopDeviceScan();
+    }, 10000);
+  };
+
   return (
     <ParallaxScrollView
       headerBackgroundColor={{ light: '#D0D0D0', dark: '#353636' }}
@@ -27,10 +51,16 @@ export default function TabTwoScreen() {
           style={{
             fontFamily: Fonts.rounded,
           }}>
-          Explore
+          Scan for devices
         </ThemedText>
       </ThemedView>
-      <ThemedText>This app includes example code to help you get started.</ThemedText>
+      <ThemedView style={{ paddingVertical: 20 }}>
+        <Button title="Scan for Devices" onPress={scanDevices} />
+        {devices.map(device => (
+          <ThemedText key={device.id}>{device.name || device.id}</ThemedText>
+        ))}
+      </ThemedView>
+      {/* <ThemedText>This app includes example code to help you get started.</ThemedText>
       <Collapsible title="File-based routing">
         <ThemedText>
           This app has two screens:{' '}
@@ -93,7 +123,7 @@ export default function TabTwoScreen() {
             </ThemedText>
           ),
         })}
-      </Collapsible>
+      </Collapsible> */}
     </ParallaxScrollView>
   );
 }

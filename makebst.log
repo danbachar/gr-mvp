@@ -1,0 +1,62 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=latex 2025.7.16)  27 NOV 2025 18:40
+entering extended mode
+ restricted \write18 enabled.
+ %&-line parsing enabled.
+**makebst
+(/usr/local/texlive/2025/texmf-dist/tex/latex/custom-bib/makebst.tex
+LaTeX2e <2024-11-01> patch level 2
+L3 programming layer <2025-01-18>
+\outfile=\write3
+\ttyin=\read2
+\infile=\read3
+\ttyout=\write4
+\hours=\count196
+\minutes=\count197
+***********************************
+* This is Make Bibliography Style *
+***********************************
+It makes up a docstrip batch job to produce
+a customized .bst file for running with BibTeX
+Do you want a description of the usage? (NO)
+
+\yn=NO
+In the interactive dialogue that follows,
+you will be presented with a series of menus.
+In each case, one answer is the default, marked as (*),
+and a mere carriage-return is sufficient to select it.
+(If there is no * choice, then the default is the last choice.)
+For the other choices, a letter is indicated
+in brackets for selecting that option. If you select
+a letter not in the list, default is taken.
+
+The final output is a file containing a batch job
+which may be (La)TeXed to produce the desired BibTeX
+bibliography style file. The batch job may be edited
+to make minor changes, rather than running this program
+once again.
+
+Enter the name of the MASTER file (default=merlin.mbs)
+
+\mfile=i8
+*** Cannot find file `i8.mbs'
+
+Enter the name of the MASTER file (default=merlin.mbs)
+
+\mfile=
+! Emergency stop.
+<read 2> 
+         
+l.231 ...me of the MASTER file}(merlin.mbs)i\mfile
+                                                  
+End of file on the terminal!
+
+ 
+Here is how much of TeX's memory you used:
+ 75 strings out of 473191
+ 892 string characters out of 5715826
+ 391978 words of memory out of 5000000
+ 23425 multiletter control sequences out of 15000+600000
+ 558837 words of font info for 36 fonts, out of 8000000 for 9000
+ 1141 hyphenation exceptions out of 8191
+ 12i,0n,13p,83b,8s stack positions out of 10000i,1000n,20000p,200000b,200000s
+No pages of output.
